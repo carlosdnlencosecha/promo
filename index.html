@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promociones con Wompi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+    
+    * { font-family: 'Poppins', sans-serif; }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .pulse-animation {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .shake {
+      animation: shake 0.5s;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    .success-bounce {
+      animation: successBounce 0.6s ease-out;
+    }
+    
+    @keyframes successBounce {
+      0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+      50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    
+    .glowing-border {
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+      border: 2px solid rgba(102, 126, 234, 0.6);
+    }
+    
+    .error-field {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.3) !important;
+    }
+    
+    .success-field {
+      border-color: #10b981 !important;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.3) !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Hero Section -->
+  <div class="gradient-bg text-white py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="absolute top-10 left-10 w-20 h-20 bg-white bg-opacity-10 rounded-full float-animation"></div>
+    <div class="absolute bottom-10 right-10 w-32 h-32 bg-white bg-opacity-10 rounded-full float-animation" style="animation-delay: -3s;"></div>
+    <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-white bg-opacity-10 rounded-full float-animation" style="animation-delay: -1s;"></div>
+    
+    <div class="container mx-auto px-6 text-center relative z-10">
+      <div class="pulse-animation inline-block">
+        <h1 class="text-6xl font-bold mb-6">🚀 ¡Impulsa Tu Negocio con Promociones!</h1>
+      </div>
+      <p class="text-xl mb-6 max-w-3xl mx-auto leading-relaxed">
+        Crea promociones irresistibles y atrae más clientes. <span class="font-semibold text-yellow-300">Guarda tu promoción</span>, luego 
+        <span class="font-semibold text-yellow-300">paga seguro con Wompi</span> y empieza a destacar.
+      </p>
+      <div class="text-lg mb-8 max-w-2xl mx-auto">
+        <div class="bg-yellow-400 text-black px-10 py-4 rounded-full inline-block font-bold text-xl pulse-animation shadow-lg">
+          🎯 ¡Solo $10.000 COP!
+        </div>
+        <p class="mt-4 text-base opacity-90">
+          Una inversión mínima que puede multiplicar tus ventas. Sin comisiones ocultas ni mensualidades.
+        </p>
+      </div>
+      <div class="flex justify-center gap-4 text-lg">
+        <div class="bg-white bg-opacity-20 px-6 py-3 rounded-full">
+          <span class="font-semibold">1️⃣ Guarda</span>
+        </div>
+        <div class="bg-white bg-opacity-20 px-6 py-3 rounded-full">
+          <span class="font-semibold">2️⃣ Paga</span>
+        </div>
+        <div class="bg-white bg-opacity-20 px-6 py-3 rounded-full">
+          <span class="font-semibold">3️⃣ ¡Vende más!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-6 py-12">
+    
+    <!-- Filtros y Búsqueda -->
+    <div class="mb-12">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+        🔍 Explora las Mejores Promociones
+      </h2>
+      <div class="bg-white p-6 rounded-3xl shadow-2xl max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input type="text" id="searchInput" placeholder="🔍 Buscar promociones..." 
+            class="p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+          <select id="categoryFilter" class="p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+            <option value="">🏷️ Todas las categorías</option>
+            <option value="Comida">🍔 Comida</option>
+            <option value="Ropa">👕 Ropa</option>
+            <option value="Tecnología">📱 Tecnología</option>
+            <option value="Belleza">💄 Belleza</option>
+            <option value="Servicios">🔧 Servicios</option>
+            <option value="Otros">🔧 Otros</option>
+          </select>
+          <button id="clearFilters" class="bg-gray-500 text-white px-6 py-4 rounded-2xl hover:bg-gray-600 transition-all font-semibold">
+            🔄 Limpiar Filtros
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promociones Activas / Directorio -->
+    <div class="mb-16">
+      <div id="promotionsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Cada tarjeta de promoción -->
+        <!-- Ejemplo de tarjeta -->
+        <!-- <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover p-6">
+          <h3 class="text-2xl font-bold mb-2">🍔 Hamburguesa Súper</h3>
+          <p class="text-gray-600 mb-4">Disfruta de nuestra promoción especial: 2x1 en combos seleccionados.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-green-500">$25.000 COP</span>
+            <span class="bg-yellow-400 px-3 py-1 rounded-full text-sm font-semibold">Promo</span>
+          </div>
+        </div> -->
+      </div>
+      <div id="noPromotions" class="text-center text-gray-500 mt-8 hidden">
+        <div class="text-6xl mb-4">😔</div>
+        <p class="text-xl">No se encontraron promociones con esos filtros</p>
+      </div>
+    </div>
+
+    <!-- Formulario de Promoción -->
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden max-w-5xl mx-auto">
+      <div class="gradient-bg text-white p-10 text-center">
+        <h2 class="text-4xl font-bold mb-4">💼 ¡Crea Tu Promoción Ganadora!</h2>
+        <p class="text-lg opacity-90 max-w-2xl mx-auto">
+          Llena el formulario y haz que tu negocio sea irresistible. Entre más completo, ¡más oportunidades de venta!
+        </p>
+        <div class="mt-4 text-sm bg-white bg-opacity-20 rounded-full px-4 py-2 inline-block">
+          💡 Tip: Incluye fotos y descripciones detalladas para destacar
+        </div>
+      </div>
+      
+      <div class="p-10">
+        <form id="promotionForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Columna izquierda -->
+          <div class="flex flex-col gap-4">
+            <input type="text" name="businessName" placeholder="🏢 Nombre del Negocio" required
+  class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+<div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+            
+            <input type="tel" name="whatsapp" placeholder="📱 WhatsApp (ej: 3001234567)" required
+              class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+            
+            <select name="category" required class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+              <option value="">🏷️ Selecciona una categoría</option>
+              <option value="Comida">🍔 Comida</option>
+              <option value="Ropa">👕 Ropa</option>
+              <option value="Tecnología">📱 Tecnología</option>
+              <option value="Belleza">💄 Belleza</option>
+              <option value="Servicios">🔧 Servicios</option>
+              <option value="Hogar">🏠 Hogar</option>
+              <option value="Deportes">⚽ Deportes</option>
+              <option value="Educación">📚 Educación</option>
+              <option value="Otros"> Otros</option>
+            </select>
+            
+            <input type="text" name="title" placeholder="✨ Título llamativo de la promoción" required
+              class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+          </div>
+          
+          <!-- Columna derecha -->
+          <div class="flex flex-col gap-4">
+            <textarea name="description" placeholder="📝 Describe tu promoción de manera atractiva (mínimo 20 caracteres)" required
+              class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all h-full resize-none"></textarea>
+            
+            <input type="text" name="normalPrice" placeholder="💰 Precio Normal (opcional, ej: $50.000)"
+              class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+            
+            <input type="text" name="promoPrice" placeholder="🔥 Precio Promoción (ej: $35.000)" required
+              class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+            
+            <input type="text" name="location" placeholder="📍 Ubicación (Ciudad, Barrio)" required
+              class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+            
+            <input type="text" name="validity" placeholder="📅 Vigencia (ej: Hasta el 31 de Dic)"
+              class="w-full p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all">
+          </div>
+        </form>
+
+        <!-- Botones -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button id="savePromotion" class="bg-gradient-to-r from-green-500 to-green-600 text-white py-5 px-10 rounded-2xl font-bold text-lg hover:from-green-600 hover:to-green-700 transition-all transform hover:scale-105 shadow-xl">
+            💾 Guardar Mi Promoción
+          </button>
+          <div id="wompiButtonContainer" class="hidden">
+            <div class="text-white py-5 px-10 rounded-2xl font-bold text-lg text-center glowing-border" style="background-color: rgba(26,69,148,1);">
+              <div class="mb-2">💳 Pagar con Wompi</div>
+              <div class="text-sm opacity-90">Solo $10.000 COP - ¡Una inversión que se paga sola!</div>
+              <div class="text-xs mt-1 bg-yellow-400 bg-opacity-20 rounded px-2 py-1 inline-block">
+                ✨ Sin comisiones adicionales
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensaje de estado -->
+        <div id="statusMessage" class="mt-6 text-center hidden"></div>
+      </div>
+    </div>
+  </div>
+ <div id="statusMessage" class="mt-6 text-center hidden"></div>
+      </div>
+    </div>
+
+    <!-- Sección de confianza / marketing -->
+    <div class="max-w-4xl mx-auto my-16 text-center">
+      <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-3xl p-10 shadow-2xl">
+        <h3 class="text-3xl font-bold mb-4">🚀 Invertimos en tu éxito</h3>
+        <p class="text-lg leading-relaxed opacity-90">
+          Parte de las ganancias generadas por nuestras promociones se invierte en <span class="font-semibold">marketing digital y posicionamiento</span>. 
+          Esto garantiza que tu promoción llegue a más clientes y tu negocio destaque entre la competencia. ¡Más visibilidad, más ventas!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 mt-12">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Información -->
+      <div>
+        <h4 class="text-xl font-bold mb-4">PromosColombia</h4>
+        <p class="text-gray-400 leading-relaxed">
+          Tu directorio de promociones confiable. Conecta tu negocio con miles de clientes y crece de manera rápida y segura.
+        </p>
+      </div>
+      
+      <!-- Enlaces -->
+      <div>
+        <h4 class="text-xl font-bold mb-4">Enlaces útiles</h4>
+        <ul class="text-gray-400 space-y-2">
+          <li><a href="#" class="hover:text-yellow-400 transition-colors">Inicio</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition-colors">Promociones</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition-colors">Crear promoción</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacto / Redes -->
+      
+    </div>
+
+    <div class="text-center text-gray-500 mt-12 text-sm">
+      &copy; 2025 PromosColombia. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("promotionForm");
+    const wompiContainer = document.getElementById("wompiButtonContainer");
+    const statusMessage = document.getElementById("statusMessage");
+    let promotionReference = crypto.randomUUID();
+    let allPromotions = [];
+
+    // Validaciones
+    const validators = {
+      businessName: (value) => {
+        if (!value.trim()) return "El nombre del negocio es obligatorio";
+        if (value.length < 2) return "El nombre debe tener al menos 2 caracteres";
+        return null;
+      },
+      whatsapp: (value) => {
+        if (!value.trim()) return "El WhatsApp es obligatorio";
+        if (!/^[3][0-9]{9}$/.test(value.replace(/\s/g, ''))) return "Formato: 3001234567 (10 dígitos)";
+        return null;
+      },
+      category: (value) => {
+        if (!value) return "Selecciona una categoría";
+        return null;
+      },
+      title: (value) => {
+        if (!value.trim()) return "El título es obligatorio";
+        if (value.length < 5) return "El título debe tener al menos 5 caracteres";
+        return null;
+      },
+      description: (value) => {
+        if (!value.trim()) return "La descripción es obligatoria";
+        if (value.length < 20) return "La descripción debe tener al menos 20 caracteres";
+        return null;
+      },
+      promoPrice: (value) => {
+        if (!value.trim()) return "El precio promocional es obligatorio";
+        if (!/\$?\d+[\.,]?\d*/.test(value)) return "Formato de precio inválido (ej: $50.000 o 50000)";
+        return null;
+      },
+      location: (value) => {
+        if (!value.trim()) return "La ubicación es obligatoria";
+        if (value.length < 3) return "La ubicación debe tener al menos 3 caracteres";
+        return null;
+      }
+    };
+
+    // Validación en tiempo real
+    Object.keys(validators).forEach(fieldName => {
+      const field = form.querySelector(`[name="${fieldName}"]`);
+      if (field) {
+        field.addEventListener('blur', () => validateField(field, fieldName));
+        field.addEventListener('input', () => {
+          if (field.classList.contains('error-field')) {
+            validateField(field, fieldName);
+          }
+        });
+      }
+    });
+
+    function validateField(field, fieldName) {
+      const error = validators[fieldName](field.value);
+      const errorDiv = field.parentNode.querySelector('.error-message');
+      
+      if (error) {
+        field.classList.add('error-field');
+        field.classList.remove('success-field');
+        errorDiv.textContent = error;
+        errorDiv.classList.remove('hidden');
+        field.classList.add('shake');
+        setTimeout(() => field.classList.remove('shake'), 500);
+        return false;
+      } else {
+        field.classList.remove('error-field');
+        field.classList.add('success-field');
+        errorDiv.classList.add('hidden');
+        return true;
+      }
+    }
+
+    function validateForm() {
+      let isValid = true;
+      Object.keys(validators).forEach(fieldName => {
+        const field = form.querySelector(`[name="${fieldName}"]`);
+        if (field && !validateField(field, fieldName)) {
+          isValid = false;
+        }
+      });
+      return isValid;
+    }
+
+    // Mostrar mensaje de estado
+    function showStatus(message, type = 'info') {
+      statusMessage.className = `mt-6 text-center p-4 rounded-xl font-semibold ${
+        type === 'success' ? 'bg-green-100 text-green-800 success-bounce' : 
+        type === 'error' ? 'bg-red-100 text-red-800 shake' : 
+        'bg-blue-100 text-blue-800'
+      }`;
+      statusMessage.textContent = message;
+      statusMessage.classList.remove('hidden');
+      
+      if (type === 'success') {
+        setTimeout(() => statusMessage.classList.add('hidden'), 5000);
+      }
+    }
+
+    // Guardar promoción
+document.getElementById("savePromotion").addEventListener("click", async () => {
+  if (!validateForm()) {
+    showStatus("❌ Por favor corrige los errores en el formulario", 'error');
+    return;
+  }
+
+  const saveButton = document.getElementById("savePromotion");
+  saveButton.disabled = true;
+  saveButton.innerHTML = "⏳ Guardando...";
+
+  const formData = Object.fromEntries(new FormData(form).entries());
+  formData.paid = false;
+  formData.reference = promotionReference;
+
+  try {
+    const res = await fetch("https://backend-promo-1-0.onrender.com/promotions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData)
+    });
+
+    if(res.ok){
+      // Mostrar mensaje de guardado
+      showStatus("✅ ¡Promoción guardada! Ahora debes completar el pago para que sea publicada.", 'success');
+      
+      // Guardar temporalmente los datos para usar en Wompi
+      localStorage.setItem("promotionFormData", JSON.stringify(formData));
+
+
+
+      // Scroll al botón de pago
+      setTimeout(() => {
+        wompiContainer.scrollIntoView({ behavior: 'smooth' });
+      }, 500);
+
+    } else {
+      showStatus("❌ Error al guardar la promoción. Inténtalo nuevamente.", 'error');
+    }
+  } catch(err){
+    console.error(err);
+    showStatus("❌ Error de conexión. Verifica tu internet e inténtalo nuevamente.", 'error');
+  } finally {
+    saveButton.disabled = false;
+    saveButton.innerHTML = "💾 Guardar Mi Promoción";
+
+    wompiContainer.classList.remove("hidden");
+      initWompiButton();
+  }
+});
+
+    // Inicializar botón Wompi
+    async function initWompiButton() {
+      const formData = JSON.parse(localStorage.getItem("promotionFormData") || "{}");
+      if(!formData.reference) return;
+
+      const amountInCents = 1000000;
+      const currency = "COP";
+
+      try {
+        const res = await fetch("https://backend-promo-1-0.onrender.com/womi-signature/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reference: formData.reference, amountInCents, currency })
+        });
+        const data = await res.json();
+
+        const container = wompiContainer.querySelector('div') || wompiContainer;
+        container.innerHTML = "";
+        const script = document.createElement("script");
+        script.src = "https://checkout.wompi.co/widget.js";
+        script.setAttribute("data-render", "button");
+        script.setAttribute("data-public-key", "pub_prod_OyFh1RaBXHgorEkrsiZHqjKwG6Gfx0Le");
+        script.setAttribute("data-currency", currency);
+        script.setAttribute("data-amount-in-cents", amountInCents);
+        script.setAttribute("data-reference", formData.reference);
+        script.setAttribute("data-signature:integrity", data.integritySignature);
+        container.appendChild(script);
+      } catch (error) {
+        console.error("Error inicializando Wompi:", error);
+        showStatus("❌ Error al cargar el sistema de pagos", 'error');
+      }
+    }
+
+    // Cargar promociones activas
+    async function loadActivePromotions() {
+      try {
+        const res = await fetch("https://backend-promo-1-0.onrender.com/promotions");
+        allPromotions = await res.json();
+        displayPromotions(allPromotions);
+      } catch (err) {
+        console.error("❌ Error cargando promociones:", err);
+        document.getElementById("noPromotions").classList.remove("hidden");
+      }
+    }
+
+    // Mostrar promociones
+    function displayPromotions(promotions) {
+      const container = document.getElementById("promotionsList");
+      const noPromotions = document.getElementById("noPromotions");
+      
+      if (promotions.length === 0) {
+        container.innerHTML = "";
+        noPromotions.classList.remove("hidden");
+        return;
+      }
+      
+      noPromotions.classList.add("hidden");
+      container.innerHTML = "";
+      
+      promotions.forEach(promo => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden card-hover";
+        card.innerHTML = `
+          <div class="gradient-bg text-white p-4">
+            <h3 class="text-xl font-bold">${promo.title}</h3>
+            <p class="opacity-90">${promo.category}</p>
+          </div>
+          <div class="p-6">
+            <div class="mb-4">
+              <p class="text-gray-700"><span class="font-semibold">🏢</span> ${promo.businessName}</p>
+              <p class="text-gray-700"><span class="font-semibold">📱</span> ${promo.whatsapp}</p>
+              <p class="text-gray-700"><span class="font-semibold">📍</span> ${promo.location}</p>
+            </div>
+            <p class="text-gray-600 mb-4">${promo.description}</p>
+            <div class="flex items-center gap-4 mb-4">
+              ${promo.normalPrice ? `<span class="text-gray-400 line-through text-lg">${promo.normalPrice}</span>` : ''}
+              <span class="text-2xl font-bold text-green-600">${promo.promoPrice}</span>
+            </div>
+            ${promo.validity ? `<p class="text-sm text-gray-500"><span class="font-semibold">📅</span> ${promo.validity}</p>` : ''}
+            <button onclick="contactBusiness('${promo.whatsapp}', '${promo.title}')" 
+              class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-semibold transition-all">
+              💬 Contactar por WhatsApp
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Contactar por WhatsApp
+    function contactBusiness(whatsapp, title) {
+      const message = `¡Hola! Me interesa tu promoción: "${title}"`;
+      const url = `https://wa.me/57${whatsapp}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // Filtros y búsqueda
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const clearFilters = document.getElementById("clearFilters");
+
+    function filterPromotions() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const selectedCategory = categoryFilter.value;
+      
+      const filtered = allPromotions.filter(promo => {
+        const matchesSearch = !searchTerm || 
+          promo.title.toLowerCase().includes(searchTerm) ||
+          promo.businessName.toLowerCase().includes(searchTerm) ||
+          promo.description.toLowerCase().includes(searchTerm) ||
+          promo.location.toLowerCase().includes(searchTerm);
+        
+        const matchesCategory = !selectedCategory || promo.category === selectedCategory;
+        
+        return matchesSearch && matchesCategory;
+      });
+      
+      displayPromotions(filtered);
+    }
+
+    searchInput.addEventListener("input", filterPromotions);
+    categoryFilter.addEventListener("change", filterPromotions);
+    
+    clearFilters.addEventListener("click", () => {
+      searchInput.value = "";
+      categoryFilter.value = "";
+      displayPromotions(allPromotions);
+    });
+
+    // Restaurar datos del formulario si se recarga
+    function restoreFormData() {
+      const savedData = localStorage.getItem("promotionFormData");
+      if (savedData) {
+        try {
+          const formData = JSON.parse(savedData);
+          Object.keys(formData).forEach(key => {
+            const field = form.querySelector(`[name="${key}"]`);
+            if (field && key !== 'paid' && key !== 'reference') {
+              field.value = formData[key] || '';
+            }
+          });
+         
+        } catch (e) {
+          console.error("Error restaurando datos:", e);
+        }
+      }
+    }
+
+    // Inicialización
+    window.addEventListener("DOMContentLoaded", () => {
+      loadActivePromotions();
+      restoreFormData();
+    });
+function validateField(field, fieldName) {
+  const error = validators[fieldName](field.value);
+  let errorDiv = field.parentNode.querySelector('.error-message');
+  
+  if (!errorDiv) {
+    errorDiv = document.createElement('div');
+    errorDiv.className = 'error-message text-red-500 text-sm mt-1 hidden';
+    field.parentNode.appendChild(errorDiv);
+  }
+
+  if (error) {
+    field.classList.add('error-field');
+    field.classList.remove('success-field');
+    errorDiv.textContent = error;
+    errorDiv.classList.remove('hidden');
+    field.classList.add('shake');
+    setTimeout(() => field.classList.remove('shake'), 500);
+    return false;
+  } else {
+    field.classList.remove('error-field');
+    field.classList.add('success-field');
+    errorDiv.classList.add('hidden');
+    return true;
+  }
+}
+
+  </script>
+</body>
+</html>
